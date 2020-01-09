@@ -13,15 +13,15 @@ __TOC__
 : Date completed: 2020-1-09
 
 
-=== Objective ===
+== Objective ==
 : 
 : 
 
-=== Progress ===
+== Progress ==
 : 
 : 
 
-=== Conclusion and outlook===
+== Conclusion and outlook==
 : 
 : 
 
@@ -35,10 +35,8 @@ __TOC__
 {{Vspace}}
 
 <!-- Category and Footer -->
-[[Category:BCH420-2020_Journal]]
 
 ----
 
-{{CC-BY}}
 
 <!-- END -->
