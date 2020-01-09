@@ -1,0 +1,2 @@
+![]
+(https://creativecommons.org/images/deed/attribution_icon_white_x2.png) This copyrighted material is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). Follow the link to learn more.
