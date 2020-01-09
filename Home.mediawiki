@@ -15,8 +15,8 @@ __TOC__
 * '''Course Repo''': [[link |https://github.com/bcb420-2020/student_Norisama|]]
 
 == Journal Entries ==
-* Jornal Entry 1 
-* Jornal Entry 2 
+* [[ Jornal Entry 1 ]]
+* [[ Jornal Entry 2 | https://github.com/bcb420-2020/student_Norisama/wiki/Docker | ]] - Docker
 * Jornal Entry 3
 * Jornal Entry 4 
 
