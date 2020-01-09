@@ -15,7 +15,7 @@ __TOC__
 * '''Course Repo''': [[link |https://github.com/bcb420-2020/student_Norisama|]]
 
 == Journal Entries ==
-* [[My Journal Entry Template ]]
+* [[My Journal Entry Template | https://github.com/bcb420-2020/student_Norisama/wiki/Template]]
 * [[ Journal Entry 1 ]]
 * [[ Journal Entry 2 | https://github.com/bcb420-2020/student_Norisama/wiki/Docker | ]] - Docker
 * Journal Entry 3
