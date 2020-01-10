@@ -15,15 +15,28 @@ __TOC__
 * '''Course Repo''': [[link |https://github.com/bcb420-2020/student_Norisama|]]
 
 == Journal Entries ==
+; Initial set up 
 * [[My Journal Entry Template | https://github.com/bcb420-2020/student_Norisama/wiki/Template]]
-
 * [[ Journal Entry 1 | https://github.com/bcb420-2020/student_Norisama/wiki/Docker ]] - Docker
+; Quiz preparatory 
 
-* [[ Journal Entry 5 | https://github.com/bcb420-2020/student_Norisama/wiki/Plagiarism]] - Plagiarism
-* [[ Journal Entry 6 | https://github.com/bcb420-2020/student_Norisama/wiki/Data-Backup]] - Data Backup
-* [[ Journal Entry 7 | https://github.com/bcb420-2020/student_Norisama/wiki/Network-Etiquette]] - Network Etiquette
-* [[ Journal Entry 8 | https://github.com/bcb420-2020/student_Norisama/wiki/Technical-Questions]] - Technical Questions
-* [[ Journal Entry 6 | https://github.com/bcb420-2020/student_Norisama/wiki/Information-Sources-for-Bioinformatics]] - Information Sources for Bioinformatics
+; Unit 1 [[ Bioinfo Prep | https://bcb420-2020.github.io/General_course_prep/backup.html ]]
+* [[ Journal Entry 1.1 |]]
+* [[ Journal Entry 1.2 |]]
+* [[ Journal Entry 1.3 |]]
+* [[ Journal Entry 1.4 |]]
+* [[ Journal Entry 1.5 | https://github.com/bcb420-2020/student_Norisama/wiki/Plagiarism]] - Plagiarism
+* [[ Journal Entry 1.6 | https://github.com/bcb420-2020/student_Norisama/wiki/Data-Backup]] - Data Backup
+* [[ Journal Entry 1.7 | https://github.com/bcb420-2020/student_Norisama/wiki/Network-Etiquette]] - Network Etiquette
+* [[ Journal Entry 1.8 | https://github.com/bcb420-2020/student_Norisama/wiki/Technical-Questions]] - Technical Questions
+* [[ Journal Entry 1.9 | https://github.com/bcb420-2020/student_Norisama/wiki/Information-Sources-for-Bioinformatics]] - Information Sources for Bioinformatics
+
+; Unit 2 [[ R basics | ]]
+* [[ Journal Entry 1 |]]
+* [[ Journal Entry 2 |]]
+* [[ Journal Entry 3 |]]
+* [[ Journal Entry 4 |]]
+; Unit 3 [[ Bioinformatics basics | ]]
 
 == Insights ==
 
