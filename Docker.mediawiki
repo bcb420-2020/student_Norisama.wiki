@@ -51,10 +51,56 @@ $ docker-machine --version
 docker-machine version 0.16.2, build bd45ab13
 </source>
 
-https://www.rocker-project.org/
+; Pull the image and run
+; List all images 
+; remove dangling image by the following command
+<source lang="R">
+$ docker image prune
+</source>
+
+; Docker commit
+: 
+: 
+; Dockerfile 
+: preprocessing
+<source lang="R">
+$ mkdir mynginx
+$ cd mynginx
+$ touch Dockerfile
+</source>
+* FROM 
+* RUN
+* docker build 
+
+# Install required packages from lecture <ref>https://github.com/bcb420-2020/General_Course_Info/blob/master/Dockerfile</ref>
+<source lang="R">
+FROM bioconductor/release_core2:R3.6.0_Bioc3.9 
+
+RUN install2.r \
+    -d TRUE -e \
+    -r "https://cran.rstudio.com" \
+    -r "http://www.bioconductor.org/packages/release/bioc" \
+    TCGAbiolinks \
+    RTCGAToolbox 
+
+#install additional packages
+RUN install2.r \
+   -d TRUE \
+   -r "https://cran.rstudio.com" \
+   -r "http://www.bioconductor.org/packages/release/bioc" \
+   RColorBrewer@1.1-2 \
+   GEOquery@2.52.0 \
+   BiocGenerics@0.30.0
+</source>
+
+
+<ref>https://www.rocker-project.org/</ref>
 <source lang="R">
 docker run --rm -ti rocker/r-base
 </source>
+
+
+[[ BCB420 Dockerfile | https://github.com/bcb420-2020/General_Course_Info/blob/master/Dockerfile]]
 
 == Conclusion and outlook==
 : 
