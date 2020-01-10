@@ -14,10 +14,22 @@ __TOC__
 
 
 == Objective ==
-: Install newest version of Docker and run the test
-: 
+: Docker basics
+: Install the newest version of Docker and run on my mac
+: Learn to use Docker to keep the environment consistent throughout the course  
 
 == Progress ==
+; Docker Basics 
+: Image 
+:: What is Image?
+::
+: Container
+:: Container is an instance of the Image, their relationship is similar to the class and instance in the object-oriented programming languages. The container can be created, run, and delete. the core of a container is actually a process, differ to the host process, the container will run in its own namespace which is isolated to the outside system environment.
+
+: Registry
+:: The Docker Hub is the official public Registry for Docker Images.
+
+
 ; Installation
 
 * log in to my docker hub and follow the download steps 
@@ -27,6 +39,16 @@ git clone https://github.com/docker/doodle.git
 docker build -t glorizbh/cheers2019 .
 docker run -it --rm glorizbh/cheers2019
 docker login && docker push glorizbh/cheers2019
+</source>
+
+; Run and check the version (on 2020-01-10)
+<source lang="R">
+$ docker --version
+Docker version 19.03.5, build 633a0ea
+$ docker-compose --version
+docker-compose version 1.24.1, build 4667896b
+$ docker-machine --version
+docker-machine version 0.16.2, build bd45ab13
 </source>
 
 https://www.rocker-project.org/
