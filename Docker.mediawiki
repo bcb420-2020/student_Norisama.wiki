@@ -7,19 +7,32 @@ __TOC__
 
 = Docker =
 
-: Time estimated: 2 h
-: Time taken 4 h
+: Time estimated: 1 h
+: Time taken ? h
 : Date started: 2020-01-09
-: Date completed: 2020-1-09
+: Date completed: 2020-1-10
 
 
 == Objective ==
-: 
+: Install newest version of Docker and run the test
 : 
 
 == Progress ==
-: 
-: 
+; Installation
+
+* log in to my docker hub and follow the download steps 
+<source lang="R">
+cd doodle/cheers2019 && docker build -t glorizbh/cheers2019 .
+git clone https://github.com/docker/doodle.git
+docker build -t glorizbh/cheers2019 .
+docker run -it --rm glorizbh/cheers2019
+docker login && docker push glorizbh/cheers2019
+</source>
+
+https://www.rocker-project.org/
+<source lang="R">
+docker run --rm -ti rocker/r-base
+</source>
 
 == Conclusion and outlook==
 : 
