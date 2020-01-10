@@ -16,10 +16,14 @@ __TOC__
 
 == Journal Entries ==
 * [[My Journal Entry Template | https://github.com/bcb420-2020/student_Norisama/wiki/Template]]
-* [[ Journal Entry 1 | https://github.com/bcb420-2020/student_Norisama/wiki/Plagiarism]] - Plagiarism
-* [[ Journal Entry 2 | https://github.com/bcb420-2020/student_Norisama/wiki/Docker ]] - Docker
-* Journal Entry 3
-* Journal Entry 4 
+
+* [[ Journal Entry 1 | https://github.com/bcb420-2020/student_Norisama/wiki/Docker ]] - Docker
+
+* [[ Journal Entry 5 | https://github.com/bcb420-2020/student_Norisama/wiki/Plagiarism]] - Plagiarism
+* [[ Journal Entry 6 | https://github.com/bcb420-2020/student_Norisama/wiki/Data-Backup]] - Data Backup
+* [[ Journal Entry 7 | https://github.com/bcb420-2020/student_Norisama/wiki/Network-Etiquette]] - Network Etiquette
+* [[ Journal Entry 8 | https://github.com/bcb420-2020/student_Norisama/wiki/Technical-Questions]] - Technical Questions
+* [[ Journal Entry 6 | https://github.com/bcb420-2020/student_Norisama/wiki/Information-Sources-for-Bioinformatics]] - Information Sources for Bioinformatics
 
 == Insights ==
 
