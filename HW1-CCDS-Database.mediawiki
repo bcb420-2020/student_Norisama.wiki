@@ -1,0 +1,55 @@
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+= Main Topic =
+
+: Time estimated: ? h
+: Time taken ? h
+: Date started: 2020-02-10
+: Date completed: 2020-02-11
+
+
+== Objective ==
+: Find and record an annotation dataset for human genes
+: I choose to record the Consensus Coding Sequence database, also known as the CCSD Project.
+: Answer the questions
+== Progress ==
+
+; 1. What sort of data is it? What sort of information does it offer us?
+: 
+; 2. When and where was it published? Was it published?
+: The CCDS was published in 2006
+; 3. Is this annotation set updated regularly or is it a static source?
+: By observation, this annotation set updated once a year from 2005-2009 and 2-4 times a year from 2011-2016 and again once a year from 2018-until now.
+; 4. Where can I find this data? (link to the download web address or ftp site or publication where it can be found) 
+: [ftp://ftp.ncbi.nlm.nih.gov/pub/CCDS/ link to the ftp site]
+: [https://www.ncbi.nlm.nih.gov/projects/CCDS/CcdsBrowse.cgi link to the CCDS Browser]
+
+; 5. How is the data formatted and released? Does it exist in some sort of standard file format?
+: 
+: 
+; 6. What identifiers are associated with these annotations?
+: The identifiers compatible with this dataset are the NCBI RefSeq and Entrez Gene ids.
+
+== Conclusion and outlook==
+: 
+: 
+
+{{Vspace}}
+
+<!-- Footnotes -->
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+
+----
+
+<!-- END -->
