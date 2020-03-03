@@ -1,0 +1,71 @@
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+= Main Topic =
+
+: Time estimated: 2 h
+: Time taken: 1.3 h
+: Date started: 2020-03-01
+: Date completed: 2020-03-02
+
+
+== Objective ==
+: Write critical notes based on the lecture "Differential Gene Expression Analysis"
+: The EdgeR Package application on RNASeq data processing
+
+== Progress ==
+; EdgeR
+: EdgeR is designed for the processing of RNASeq data
+: models avaliable in edgeR
+:: exactTest
+:: Quasi liklihood
+:: liklihood ratio test
+
+;
+<source lang="R">
+# Set up our edgeR objects(based on cell_type)
+d = DGEList(counts=filtered_data_matrix, group=samples$cell_type)
+</source>
+
+<source lang="R">
+# Model design - Estimate dispersion
+d <- estimateDisp(d, model_design_pat)
+</source>
+
+<source lang="R">
+# Fit the model
+fit <- glmQLFit(d, model_design_pat)
+</source>
+
+; Calculate differential expression using the Quasi liklihood model
+<source lang="R">
+qlf.pos_vs_neg <- glmQLFTest(fit, coef='samples$cell_typeCA125+')
+</source>
+
+;
+<source lang="R">
+</source>
+
+
+== Conclusion and outlook==
+: 
+: 
+
+{{Vspace}}
+
+<!-- Footnotes -->
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+
+----
+
+<!-- END -->
