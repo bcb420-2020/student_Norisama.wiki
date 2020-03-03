@@ -1,0 +1,215 @@
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+= Main Topic =
+
+: Time estimated: 2 h
+: Time taken 1.3 h
+: Date started: 2020-02-29
+: Date completed: 2020-03-02
+
+
+== Objective ==
+: Write critical notes based on the lecture "Differential Gene Expression Analysis"
+
+
+== Progress ==
+; Create a Heatmap
+: Create a numerical matrix that we can create a heatmap from 
+: Heatmap is a useful method to visualize data by highlighting the expression 
+: Row-normalization -> allow us to compare the expression level of each row (individuals)
+
+; Targeting interested gene/genes 
+: Low scale experiments are targeting -> a single gene or a small group of interested genes.
+:: Find the comparable groups of individuals and take a look at the specific gene/genes.
+
+<source lang="R">
+# Grep the individuals that have a positive sign or negative sign in the set
+# Group the cols 
+ca125_pos_samples <- grep(colnames(normalized_count_data), pattern="\\+")
+ca125_neg_samples <- grep(colnames(normalized_count_data), pattern="\\-")
+
+# Find the interested gene (row)
+gene_of_interest <- which(normalized_count_data$hgnc_symbol == "MUC16")
+
+# Compare the normalized MUC16 expression level between pos and neg samples
+# Neg
+muc16_neg_samples <- t(normalized_count_data[gene_of_interest,ca125_neg_samples])
+colnames(muc16_neg_samples) <- c("neg_samples")
+# Pos
+muc16_pos_samples <- t(normalized_count_data[gene_of_interest,ca125_pos_samples])
+colnames(muc16_pos_samples) <- c("pos_samples")
+muc16_pos_samples
+
+</source>
+
+: How do we interpret the gene expression result?
+:: Is MUC16 differentially expressed in our samples?
+::# t.test
+
+<source lang="R">
+t.test(x=t(muc16_pos_samples),y=t(muc16_neg_samples))
+# if the result shows that the 
+# It assumes that both sample A and sample B are normally distributed.
+</source>
+
+; Packages that try and control for these variables
+: Limma - MicroArray 
+: edgeR - Bulk RNAseq
+
+; Limma 
+: Linear Models like Linear Regression to define the differential expression of MicroArray
+: Empirical Bayes - find the odd one
+: MDSPlot - how the samples are clustering. The limma approach of MDSPlot:
+<source lang="R">
+# color by pos and neg
+limma::plotMDS(heatmap_matrix, col = rep(c("darkgreen","blue"),10))
+
+# color by patients/individuals 
+pat_colors <- rainbow(10)
+pat_colors <- unlist(lapply(pat_colors,FUN=function(x){rep(x,2)}))
+limma::plotMDS(heatmap_matrix,col = pat_colors )
+</source>
+: Group defineing process (as A1)
+<source lang="R">
+# get the 2 and third token from the column names
+# assign patient to the second token and assign cell_type to the third
+samples <- data.frame(
+        lapply(colnames(normalized_count_data)[3:22], 
+        FUN=function(x){
+          unlist(strsplit(x, split = "\\."))[c(2,3)]}))
+colnames(samples) <- colnames(normalized_count_data)[3:22]
+rownames(samples) <- c("patients","cell_type")
+samples <- data.frame(t(samples))
+</source>
+
+: Model - only based on cell_type (pos/neg)
+<source lang="R">
+model_design <- model.matrix(~ samples$cell_type)
+</source>
+
+: Create data matrix
+<source lang="R">
+expressionMatrix <- as.matrix(normalized_count_data[,3:22])
+rownames(expressionMatrix) <- normalized_count_data$ensembl_gene_id
+colnames(expressionMatrix) <- colnames(normalized_count_data)[3:22]
+minimalSet <- ExpressionSet(assayData=expressionMatrix)
+</source>
+
+<source lang="R">
+# Fit data to the above model
+fit <- lmFit(minimalSet, model_design)
+# apply empircal Bayes 
+fit2 <- eBayes(fit,trend=TRUE)
+
+topfit <- topTable(fit2, 
+                   coef=ncol(model_design),
+                   adjust.method = "BH",
+                   number = nrow(expressionMatrix))
+#merge hgnc names to topfit table
+output_hits <- merge(normalized_count_data[,1:2],
+                     topfit,
+                     by.y=0,by.x=1,
+                     all.y=TRUE)
+#sort by pvalue
+output_hits <- output_hits[order(output_hits$P.Value),]
+# show result of genes that pass 0.05
+length(which(output_hits$P.Value < 0.05))
+</source>
+
+: Correction
+<source lang="R">
+length(which(output_hits$adj.P.Val < 0.05))
+p.adjust.methods
+## [1] "holm"       "hochberg"   "hommel"     "bonferroni" "BH"        
+## [6] "BY"         "fdr"        "none"
+
+</source>
+
+; Model
+<source lang="R">
+# this time we account both patients and cell_types
+model_design_pat <- model.matrix( ~ samples$patients + samples$cell_type)
+# fit data to the above model and apply empircal Bayes
+fit_pat <- lmFit(minimalSet, model_design_pat)
+fit2_pat <- eBayes(fit_pat,trend=TRUE)
+
+# Perform the same thing 
+topfit_pat <- topTable(fit2_pat, 
+                   coef=ncol(model_design_pat),
+                   adjust.method = "BH",
+                   number = nrow(expressionMatrix))
+#merge hgnc names to topfit table
+output_hits_pat <- merge(normalized_count_data[,1:2],
+                         topfit_pat,by.y=0,by.x=1,all.y=TRUE)
+#sort by p-value
+output_hits_pat <- output_hits_pat[order(output_hits_pat$P.Value),]
+
+# Results
+length(which(output_hits_pat$P.Value < 0.05))
+# gene pass the threshold [1] 1713
+
+length(which(output_hits_pat$adj.P.Val < 0.05))
+# gene pass correction [1] 0
+</source>
+
+: Compare the results from the two models (with or without patient variability)
+<source lang="R">
+simple_model_pvalues <- data.frame(ensembl_id = output_hits$ensembl_gene_id,
+                                   simple_pvalue=output_hits$P.Value)
+
+pat_model_pvalues <-  data.frame(ensembl_id = output_hits_pat$ensembl_gene_id,
+                                 patient_pvalue = output_hits_pat$P.Value)
+
+two_models_pvalues <- merge(simple_model_pvalues,
+                            pat_model_pvalues,by.x=1,by.y=1)
+# Assign colors
+two_models_pvalues$colour <- "black"
+two_models_pvalues$colour[two_models_pvalues$simple_pvalue<0.05] <- "orange"
+two_models_pvalues$colour[two_models_pvalues$patient_pvalue<0.05] <- "blue"
+two_models_pvalues$colour[two_models_pvalues$simple_pvalue<0.05 & two_models_pvalues$patient_pvalue<0.05] <- "red"
+
+plot(two_models_pvalues$simple_pvalue,two_models_pvalues$patient_pvalue,
+     col = two_models_pvalues$colour,
+     xlab = "simple model p-values",
+     ylab ="Patient model p-values", 
+     main="Simple vs Patient Limma")
+</source>
+
+: If we are interested in a specific gene (MUC16)
+<source lang="R">
+ensembl_of_interest <- normalized_count_data$ensembl_gene_id[
+  which(normalized_count_data$hgnc_symbol == "MUC16")]
+
+two_models_pvalues$colour <- "grey"
+two_models_pvalues$colour[two_models_pvalues$ensembl_id==ensembl_of_interest] <- "red"
+
+plot(two_models_pvalues$simple_pvalue,two_models_pvalues$patient_pvalue,
+     col = two_models_pvalues$colour,
+     xlab = "simple model p-values",
+     ylab ="Patient model p-values",
+      main="Simple vs Patient Limma")
+</source>
+
+== Conclusion and outlook==
+: 
+: 
+
+{{Vspace}}
+
+<!-- Footnotes -->
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+
+----
+
+<!-- END -->
