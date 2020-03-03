@@ -37,6 +37,15 @@ __TOC__
 * [[ Journal Entry 3 |]]
 * [[ Journal Entry 4 |]]
 ; Unit 3 [[ Bioinformatics basics | ]]
+; Lecture Notes
+; Homework 
+* [[ Homework 1 | ]]
+* [[ Homework 2 | ]]
+* [[ Homework 3 | ]]
+; Assignment 
+* [[ Assignment 1 | ]]
+* [[ Assignment 2 | ]]
+* [[ Assignment 3 | ]]
 
 == Insights ==
 
