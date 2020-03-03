@@ -1,0 +1,58 @@
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+= Main Topic =
+
+: Time estimated: 5 h
+: Time taken 3 h
+: Date started: 2020-03-01
+: Date completed: 2020-03-??
+
+
+== Objective ==
+: Take the normalized expression data that was created in Assignment #1 
+: Rank your genes according to differential expression.
+: Perform Thresholded over-representation analysis to highlight dominant themes in your top set of genes
+
+
+== Progress ==
+
+Summary of the normalization and results done in the first assignment.
+basic statistics from that analysis.
+
+; Differential Gene Expression 
+1. Calculate the p-value for each of the genes in my expression set.
+2. Multiple hypothesis testing
+3. Show the amount of differentially expressed genes using an MA Plot or a Volcano plot
+4. Visualize top hits using a heatmap
+
+; Thresholded over-representation analysis
+
+; Interpretation
+
+: 
+: 
+
+== Conclusion and outlook==
+: 
+: 
+
+{{Vspace}}
+
+<!-- Footnotes -->
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+
+----
+
+<!-- END -->
+
