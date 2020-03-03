@@ -1,0 +1,77 @@
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+= Main Topic =
+
+: Time estimated: 2 h
+: Time taken 1.3 h
+: Date started: 2020-02-29
+: Date completed: 2020-03-02
+
+
+== Objective ==
+: Write critical notes based on the lecture "Differential Gene Expression Analysis"
+
+
+== Progress ==
+; Create a Heatmap
+: Create a numerical matrix that we can create a heatmap from 
+: Heatmap is a useful method to visualize data by highlighting the expression 
+: Row-normalization -> allow us to compare the expression level of each row (individuals)
+
+; Targeting interested gene/genes 
+: Low scale experiments are targeting -> a single gene or a small group of interested genes.
+:: Find the comparable groups of individuals and take a look at the specific gene/genes.
+
+<source lang="R">
+# Grep the individuals that have a positive sign or negative sign in the set
+# Group the cols 
+ca125_pos_samples <- grep(colnames(normalized_count_data), pattern="\\+")
+ca125_neg_samples <- grep(colnames(normalized_count_data), pattern="\\-")
+
+# Find the interested gene (row)
+gene_of_interest <- which(normalized_count_data$hgnc_symbol == "MUC16")
+
+# Compare the normalized MUC16 expression level between pos and neg samples
+# Neg
+muc16_neg_samples <- t(normalized_count_data[gene_of_interest,ca125_neg_samples])
+colnames(muc16_neg_samples) <- c("neg_samples")
+# Pos
+muc16_pos_samples <- t(normalized_count_data[gene_of_interest,ca125_pos_samples])
+colnames(muc16_pos_samples) <- c("pos_samples")
+muc16_pos_samples
+</source>
+
+: How do we interpret the gene expression result?
+:: Is MUC16 differentially expressed in our samples?
+
+
+<source lang="R">
+
+</source>
+
+<source lang="R">
+
+</source>
+== Conclusion and outlook==
+: 
+: 
+
+{{Vspace}}
+
+<!-- Footnotes -->
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+
+----
+
+<!-- END -->
