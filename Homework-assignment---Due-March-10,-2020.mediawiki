@@ -1,0 +1,46 @@
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+= Main Topic =
+
+: Time estimated: ? h
+: Time taken ? h
+: Date started: 2020-0?-??
+: Date completed: 2020-0?-??
+
+
+== Objective ==
+: Practice using GSEA
+: 
+
+== Progress ==
+;Perform a GSEA preranked analysis using the following parameters
+: mesenchymal vs Immuno rank file
+: genesets from the Bader lab geneset collection from February 1, 2020, containing GO biological process, no IEA and pathways.
+: the maximum geneset size of 200
+: the minimum geneset size of 15
+: gene set permutation
+
+
+== Conclusion and outlook==
+: 
+: 
+
+{{Vspace}}
+
+<!-- Footnotes -->
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+
+----
+
+<!-- END -->
